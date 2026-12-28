@@ -1,0 +1,10 @@
+{
+  "name": "field-notes",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node site/build.mjs",
+    "test": "node site/build.mjs && node --test site/check.test.mjs"
+  }
+}
