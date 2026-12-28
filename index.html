@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>0xPwnd — developer &amp; maker</title>
-  <meta name="description" content="Explore developer tools by 0xPwnd, including 0xKit, hex8, Warden and Nightwire.">
+  <meta name="description" content="Explore developer tools by 0xPwnd, including Logwake, 0xKit, hex8, Warden and Nightwire.">
   <meta name="theme-color" content="#f2eee4">
   <meta property="og:title" content="0xPwnd — small tools, made carefully">
   <meta property="og:description" content="Developer tools, emulators and local-first web apps. Open source, zero bloat.">
@@ -42,7 +42,7 @@
         <div class="hero-copy">
           <p class="kicker">Small tools, made to last</p>
           <h1 id="hero-title">Small tools,<br><em>made carefully.</em></h1>
-          <p class="lede">I&rsquo;m 0xPwnd. I build bots, developer tools and small web apps that do one thing well &mdash; the kind that run locally, ask for no account, and keep their source short enough to read in an afternoon.</p>
+          <p class="lede">I&rsquo;m 0xPwnd. I build local-first developer tools for inspecting code, logs and devices.</p>
           <div class="hero-actions">
             <a class="btn btn-solid" href="#work">Selected work <span aria-hidden="true">&#8595;</span></a>
             <a class="btn" href="https://github.com/0xpwnd69-py">GitHub <span aria-hidden="true">&#8599;</span></a>
@@ -78,8 +78,33 @@
         <header class="section-head">
           <span class="sec-no" aria-hidden="true">01</span>
           <h2 id="work-title">Selected work</h2>
-          <p>Two things I&rsquo;m especially happy with, plus a few more from the bench.</p>
         </header>
+
+        <article class="feature">
+          <figure class="plate">
+            <div class="plate-frame logwake-plate">
+              <table>
+                <caption>Logwake sample comparison</caption>
+                <thead><tr><th scope="col">Error group</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Request deadline exceeded</th><td>1</td><td>3</td></tr>
+                  <tr><th scope="row">Surface detached before first frame</th><td>0</td><td>1</td></tr>
+                  <tr><th scope="row">Frame producer stopped</th><td>0</td><td>1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption>Three regressions in the included synthetic captures</figcaption>
+          </figure>
+          <div class="feature-body">
+            <h3><a href="https://0xpwnd69-py.github.io/logwake/">Logwake</a></h3>
+            <p class="deck">Find what changed between two Android runs.</p>
+            <p>Align log captures by a shared message, surface new errors and export an event-count report. Inspect the comparison in your browser or use the same engine to gate regressions in CI.</p>
+            <div class="links">
+              <a class="link-arrow" href="https://0xpwnd69-py.github.io/logwake/">Compare the sample <span aria-hidden="true">&#8599;</span></a>
+              <a class="link-muted" href="https://github.com/0xpwnd69-py/logwake">Source</a>
+            </div>
+          </div>
+        </article>
 
         <article class="feature">
           <figure class="plate">
@@ -100,7 +125,7 @@
             <ul class="specs" aria-label="0xKit at a glance">
               <li><b>14</b><span>tools</span></li>
               <li><b>0</b><span>dependencies</span></li>
-              <li><b>14</b><span>tests</span></li>
+              <li><b>16</b><span>tests</span></li>
               <li><b>MIT</b><span>license</span></li>
             </ul>
             <div class="links">
@@ -159,7 +184,7 @@
               <span class="num" aria-hidden="true">04</span>
               <div class="ledger-main">
                 <h4><a href="https://github.com/0xpwnd69-py/Nightwire">Nightwire</a></h4>
-                <p>A local web workstation for managing authorised Android devices over wireless ADB &mdash; screen mirroring, file manager, apps, camera, terminal and diagnostics in one interface.</p>
+                <p>A local web workstation for managing authorised Android devices over wireless ADB. Save filtered Logcat captures and compare them in Logwake.</p>
               </div>
               <div class="ledger-meta">
                 <span class="tag">Python &middot; Local web app</span>
