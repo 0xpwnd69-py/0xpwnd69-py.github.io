@@ -1,21 +1,21 @@
-# Field Notes by 0xPwnd
+# Switchyard by 0xPwnd
 
-[Field Notes](https://0xpwnd69-py.github.io/) is the portfolio and case-study site for 0xPwnd. It links the project index, two technical studies, and the practice and contact pages.
+[Open the studio](https://0xpwnd69-py.github.io/). The play desk includes a rotatable trefoil, a four-frame pixel editor, and a threshold experiment with a fixed signal. Save the current artwork as an SVG or share a link that reopens its settings and edited frames. All three run in the browser.
 
-- [Basinroom study](https://0xpwnd69-py.github.io/studies/basinroom/) explains the model and replays the synthetic courtyard run.
-- [Android diagnostics study](https://0xpwnd69-py.github.io/studies/android/) shows how Nightwire exports device events for Logwake.
+The work index covers Basinroom, hex8, Logwake, Nightwire, Warden, and 0xKit. The [landscape study](https://0xpwnd69-py.github.io/studies/basinroom/) replays a courtyard experiment. The [Android study](https://0xpwnd69-py.github.io/studies/android/) follows a capture from Nightwire into Logwake.
 
 ## Run and verify
 
-Use Node.js 22 or newer and any static web server.
+Use Node.js 22 or newer and a static web server.
 
 ```sh
-npm run build
 npm test
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8080/`. The generator in `site/build.mjs` emits semantic HTML, canonical URLs, social metadata, a sitemap, and a 404 page. GitHub Pages serves the committed output. Tests check local anchors, asset paths, canonical URLs, and crawler metadata. The work index and studies are useful without scripting. The Basinroom study enhances its static results table with an interactive replay when JavaScript is available.
+Open `http://127.0.0.1:8080/`. The build writes static HTML, three illustrated prints, a sitemap, and a 404 page. GitHub Pages serves the committed output. The project index and studies work without scripting.
+
+`site/instruments.mjs` supplies the geometry used by the live canvas, static illustrations, and SVG download. `site/share-print.mjs` validates and encodes the visitor’s selection in the URL. `site/switchyard.mjs` handles the controls, input, and playback. Motion pauses when the desk leaves view. The initial exhibit respects reduced motion.
 
 ## Reproduce the case-study data
 
@@ -25,6 +25,4 @@ Clone Basinroom next to this repository, then run:
 node site/build-ledger.mjs ../basinroom
 ```
 
-The two study screenshots are captures of the running applications with synthetic inputs. `assets/field-specimen.webp` is an original generated illustration of a relief model, not model output or a photograph of a surveyed site. Space Grotesk is distributed under the SIL Open Font License, included in `assets/space-grotesk.OFL.txt`.
-
-The site source is MIT licensed.
+The case-study screenshots use the running applications and synthetic inputs. The Basinroom cover is a generated illustration of a relief model. Space Grotesk is distributed under the SIL Open Font License in `assets/space-grotesk.OFL.txt`. The site source is MIT licensed.
