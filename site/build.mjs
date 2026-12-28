@@ -2,51 +2,46 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { home } from './yard-home.mjs';
+import { knot, newFrames, pixels, signal, printSvg } from './instruments.mjs';
+
 const root = fileURLToPath(new URL('../', import.meta.url));
 const domain = 'https://0xpwnd69-py.github.io';
 const github = 'https://github.com/0xpwnd69-py';
 const arrow = '<span aria-hidden="true">↗</span>';
 const pages = {
   '/': {
-    title: 'Field Notes by 0xPwnd',
-    description: 'An independent practice in simulations, Android diagnostics, and local-first developer tools.',
+    title: 'Switchyard — 0xPwnd',
+    description: 'A playable software studio by 0xPwnd. Turn a knot, redraw a sprite, filter a signal, and explore six independent projects.',
   },
   '/studies/basinroom/': {
-    title: 'Basinroom | Field Notes',
+    title: 'Basinroom | Switchyard',
     description: 'How Basinroom makes surface runoff visible, repeatable, and open to inspection.',
   },
   '/studies/android/': {
-    title: 'From device to diagnosis | Field Notes',
+    title: 'From device to diagnosis | Switchyard',
     description: 'How Nightwire and Logwake turn two Android captures into inspectable regression evidence.',
   },
   '/practice/': {
-    title: 'Practice | Field Notes',
+    title: 'Practice | Switchyard',
     description: 'How 0xPwnd builds local-first tools and makes the workings visible.',
   },
   '/contact/': {
-    title: 'Contact | Field Notes',
+    title: 'Contact | Switchyard',
     description: 'Start a conversation about experiments, tools, and independent software.',
   },
 };
 
-const work = [
-  { index: '01', label: 'Basinroom', area: 'Simulation', summary: 'Two landscapes. One storm. A comparison you can inspect.', link: '/studies/basinroom/', action: 'Read study' },
-  { index: '02', label: 'From device to diagnosis', area: 'Android', summary: 'Capture a run in Nightwire and compare it in Logwake.', link: '/studies/android/', action: 'Read study' },
-  { index: '03', label: 'Warden', area: 'Defensive tooling', summary: 'Review local files and Git changes for leaked secrets.', link: github + '/warden', action: 'Source' },
-  { index: '04', label: '0xKit', area: 'Browser utilities', summary: 'Format, compare, and test things locally in your tab.', link: domain + '/0xkit/', action: 'Open app' },
-  { index: '05', label: 'hex8', area: 'Systems', summary: 'Run CHIP-8 cartridges and watch the machine work.', link: domain + '/hex8/', action: 'Open app' },
-];
-
 function layout(path, body, options = {}) {
-  const meta = pages[path] || { title: 'Page not found | Field Notes', description: 'Return to the Field Notes index.' };
-  const image = options.image || '/assets/field-social.jpg';
+  const meta = pages[path] || { title: 'Page not found | Switchyard', description: 'Return to the Switchyard index.' };
+  const image = options.image || '/assets/switchyard-social.jpg';
   const active = section => path.startsWith(section) ? ' aria-current="page"' : '';
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#141b16">
+  <meta name="theme-color" content="#f7f4ec">
   <meta name="description" content="${meta.description}">
   ${options.notFound ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${domain}${path}">`}
   <meta property="og:type" content="${path.startsWith('/studies/') ? 'article' : 'website'}">
@@ -54,63 +49,32 @@ function layout(path, body, options = {}) {
   <meta property="og:description" content="${meta.description}">
   <meta property="og:url" content="${domain}${path}">
   <meta property="og:image" content="${domain}${image}">
-  <meta property="og:image:alt" content="${options.imageAlt || 'Layered terrain specimen in raking studio light'}">
+  <meta property="og:image:alt" content="${options.imageAlt || 'Switchyard, a playable software studio with a vermilion knot press'}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <title>${meta.title}</title>
   <link rel="stylesheet" href="/styles.css">
-  ${options.interactive ? '<script type="module" src="/site/ledger.mjs"></script>\n  ' : ''}<link rel="icon" href="/assets/field-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site/yard.css">
+${path === '/' ? '  <script type="module" src="/site/switchyard.mjs"></script>' : ''}
+  ${options.interactive ? '<script type="module" src="/site/ledger.mjs"></script>\n  ' : ''}<link rel="icon" href="/assets/yard-mark.svg" type="image/svg+xml">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast shell">
-    <a class="brand" href="/"><img src="/assets/field-mark.svg" width="28" height="28" alt=""><strong>0xPwnd</strong><span>Field Notes</span></a>
+    <a class="brand" href="/"><img src="/assets/yard-mark.svg" width="28" height="28" alt=""><strong>0xPwnd</strong><span>Switchyard</span></a>
     <nav aria-label="Primary"><a href="/#work">Work</a><a href="/practice/"${active('/practice/')}>Practice</a><a href="/contact/"${active('/contact/')}>Contact</a></nav>
     <a class="mast-source" href="${github}">GitHub ${arrow}</a>
   </header>
   <main id="main">${body}</main>
   <footer class="footer shell">
-    <a class="brand" href="/"><img src="/assets/field-mark.svg" width="25" height="25" alt=""><strong>0xPwnd</strong><span>Field Notes</span></a>
+    <a class="brand" href="/"><img src="/assets/yard-mark.svg" width="25" height="25" alt=""><strong>0xPwnd</strong><span>Switchyard</span></a>
     <div><a href="/#work">Work index</a><a href="/contact/">Contact</a><a href="${github}">GitHub ${arrow}</a></div>
   </footer>
 </body>
 </html>
 `;
 }
-
-function indexRows() {
-  return work.map(item => `<li><a href="${item.link}">
-    <span class="index-number" aria-hidden="true">${item.index}</span><span class="index-name">${item.label}</span>
-    <span class="index-area">${item.area}</span><span class="index-summary">${item.summary}</span>
-    <span class="index-action">${item.action} ${arrow}</span>
-  </a></li>`).join('\n');
-}
-
-const home = `
-  <section class="lead shell" aria-labelledby="lead-title">
-    <div class="lead-copy">
-      <p class="eyebrow"><span class="dot"></span> Independent software practice</p>
-      <h1 id="lead-title">Systems<br>made <em>visible.</em></h1>
-      <p>I build software for seeing what a system is doing, from rain moving across a landscape to a failure emerging in an Android log.</p>
-      <div class="actions"><a class="button primary" href="/studies/basinroom/">Explore Basinroom ${arrow}</a><a class="text-link" href="#work">Browse the work <span aria-hidden="true">↓</span></a></div>
-    </div>
-    <figure class="lead-image">
-      <picture>
-        <source media="(max-width: 640px)" srcset="/assets/field-specimen-small.webp">
-        <img src="/assets/field-specimen.webp" width="1440" height="960" alt="An imagined layered relief model, with a pale stream winding through a dark green valley." fetchpriority="high">
-      </picture>
-      <figcaption><span>Study 01</span><a href="/studies/basinroom/">Basinroom <span aria-hidden="true">↗</span></a><span>Surface water</span></figcaption>
-    </figure>
-  </section>
-  <section class="work shell" id="work">
-    <div class="rule-title"><h2>Selected work</h2><span>Project index</span></div>
-    <ol class="index">${indexRows()}</ol>
-  </section>
-  <section class="feature-band shell" aria-labelledby="method-title">
-    <p class="eyebrow">The practice</p>
-    <div><h2 id="method-title">Give the reader a way to check.</h2><p>A run should be repeatable, an error inspectable, and an export usable outside the app that made it.</p><a class="text-link" href="/practice/">How I work ${arrow}</a></div>
-  </section>`;
 
 function study({ number, type, title, summary, actions, image, body, next }) {
   return `
@@ -215,6 +179,9 @@ const contact = `
 const notFound = `<section class="reading shell"><p class="eyebrow">404</p><h1>Page not found.</h1><p class="standfirst">Continue from the work index.</p><a class="button primary" href="/#work">Open the index ${arrow}</a></section>`;
 
 const output = {
+  'assets/knot-print.svg': printSvg('knot', knot(22)),
+  'assets/sprite-print.svg': printSvg('pixels', pixels(newFrames()[0])),
+  'assets/signal-print.svg': printSvg('signal', signal(48)),
   'index.html': layout('/', home),
   'studies/basinroom/index.html': layout('/studies/basinroom/', basin, { image: '/assets/basinroom-social.jpg', imageAlt: 'Basinroom’s paired rainfall simulation maps', interactive: true }),
   'studies/android/index.html': layout('/studies/android/', android, { image: '/assets/android-social.jpg', imageAlt: 'Logwake showing changes between Android captures' }),
