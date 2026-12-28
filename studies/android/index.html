@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141b16">
+  <meta name="description" content="How Nightwire and Logwake turn two Android captures into inspectable regression evidence.">
+  <link rel="canonical" href="https://0xpwnd69-py.github.io/studies/android/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="From device to diagnosis | Field Notes">
+  <meta property="og:description" content="How Nightwire and Logwake turn two Android captures into inspectable regression evidence.">
+  <meta property="og:url" content="https://0xpwnd69-py.github.io/studies/android/">
+  <meta property="og:image" content="https://0xpwnd69-py.github.io/assets/android-social.jpg">
+  <meta property="og:image:alt" content="Logwake showing changes between Android captures">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>From device to diagnosis | Field Notes</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/assets/field-mark.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast shell">
+    <a class="brand" href="/" aria-label="Field Notes · home"><img src="/assets/field-mark.svg" width="28" height="28" alt=""><strong>0xPwnd</strong><span>Field Notes</span></a>
+    <nav aria-label="Primary"><a href="/#work">Work</a><a href="/practice/">Practice</a><a href="/contact/">Contact</a></nav>
+    <a class="mast-source" href="https://github.com/0xpwnd69-py">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main">
+  <article class="study">
+    <header class="study-heading shell">
+      <a class="back text-link" href="/#work"><span aria-hidden="true">←</span> Work index</a>
+      <p class="eyebrow">Study 02 <span> / </span> Android diagnostics</p>
+      <h1>From device to diagnosis.</h1>
+      <p class="standfirst">Nightwire captures what the device observed. Logwake makes the differences between two captures inspectable.</p>
+      <div class="actions"><a class="button primary" href="https://0xpwnd69-py.github.io/logwake/">Try Logwake <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/0xpwnd69-py/Nightwire">Nightwire source <span aria-hidden="true">↗</span></a></div>
+    </header>
+    <figure class="study-plate shell">
+      <img src="/assets/logwake-studio.webp" width="1440" height="1000" alt="Logwake comparing its two sample Android captures and listing new and increased errors." fetchpriority="high">
+      <figcaption>Logwake workspace · Synthetic captures included in the demo.</figcaption>
+    </figure>
+    <div class="study-body shell">
+      <aside class="contents"><h2>In this study</h2><a href="#capture">Capture</a><a href="#compare">Compare</a><a href="#verify">Verify</a></aside>
+      <div class="prose">
+        <section id="capture"><p class="eyebrow">01 / Capture</p><h2>Keep the timestamps.</h2>
+          <p>Nightwire manages authorized Android devices over wireless ADB and exports filtered Logcat events in threadtime format. Timestamps, process and thread IDs, priority, and tags stay with the events. The export drops an incomplete final line when the ADB output limit is hit.</p></section>
+        <section id="compare"><p class="eyebrow">02 / Compare</p><h2>Make two runs comparable.</h2>
+          <ol class="flow" aria-label="Architecture"><li>Nightwire capture</li><li>Logwake alignment</li><li>Event groups and report</li></ol>
+          <p>Logwake can align captures around the first matching scenario marker and clip them to the same time window. It groups events by severity, tag, and normalized message. A result can lead you back to the first matching source line in each capture.</p>
+          <p>The browser worker and Node CLI share the comparison implementation. The export keeps counts and relative positions without messages, tags, filenames, or absolute times.</p></section>
+        <section id="verify"><p class="eyebrow">03 / Verify</p><h2>Show the result and its source.</h2>
+          <p>In the published sample, a request deadline error rises from one occurrence to three, and two other error groups appear. The UI reports three error regressions across 19 events. The sample is synthetic. The Nightwire-to-Logwake workflow has mocked ADB and browser verification, with physical Android device testing still open.</p>
+          <p><a href="https://github.com/0xpwnd69-py/logwake/releases/tag/v0.1.1">Logwake release notes <span aria-hidden="true">↗</span></a> · <a href="https://github.com/0xpwnd69-py/Nightwire/pull/2">Nightwire capture export PR <span aria-hidden="true">↗</span></a></p></section>
+      </div></div>
+    <aside class="next-study shell"><span class="eyebrow">Next study</span><a href="/studies/basinroom/">Basinroom <span aria-hidden="true">↗</span></a></aside>
+  </article></main>
+  <footer class="footer shell">
+    <a class="brand" href="/"><img src="/assets/field-mark.svg" width="25" height="25" alt=""><strong>0xPwnd</strong><span>Field Notes</span></a>
+    <div><a href="/#work">Work index</a><a href="/contact/">Contact</a><a href="https://github.com/0xpwnd69-py">GitHub <span aria-hidden="true">↗</span></a></div>
+  </footer>
+</body>
+</html>
