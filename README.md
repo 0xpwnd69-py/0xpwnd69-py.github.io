@@ -16,18 +16,19 @@
 A single long-form page with four parts:
 
 - **Hero** — who I am, what I build, and a profile card with the avatar (printed in warm duotone).
-- **Selected work** — two browser demos with screenshots, followed by links to Warden and Nightwire.
+- **Selected work** — demos for Logwake, 0xKit and hex8, followed by links to Warden and Nightwire.
 - **About** — a short note on how I build, plus three working principles.
 - **Elsewhere** — links to GitHub, all repositories and this site's source.
 
 Featured projects:
 
-| # | Project | What it is | Links |
-|---|---|---|---|
-| 01 | **0xKit** | 14-tool offline browser toolbox, zero dependencies | [Demo](https://0xpwnd69-py.github.io/0xkit/) · [Source](https://github.com/0xpwnd69-py/0xkit) |
-| 02 | **hex8** | Dependency-free CHIP-8 emulator with a live debug panel | [Demo](https://0xpwnd69-py.github.io/hex8/) · [Source](https://github.com/0xpwnd69-py/hex8) |
-| 03 | **warden** | Zero-dependency Python secret scanner for git repos and CI | [Source](https://github.com/0xpwnd69-py/warden) |
-| 04 | **Nightwire** | Local web workstation for Android over wireless ADB | [Source](https://github.com/0xpwnd69-py/Nightwire) |
+| Project | What it is | Links |
+|---|---|---|
+| **Logwake** | Offline comparison for Android logs with a browser workspace and a CLI | [Demo](https://0xpwnd69-py.github.io/logwake/) · [Source](https://github.com/0xpwnd69-py/logwake) |
+| **0xKit** | 14-tool offline browser toolbox, zero dependencies | [Demo](https://0xpwnd69-py.github.io/0xkit/) · [Source](https://github.com/0xpwnd69-py/0xkit) |
+| **hex8** | Dependency-free CHIP-8 emulator with a live debug panel | [Demo](https://0xpwnd69-py.github.io/hex8/) · [Source](https://github.com/0xpwnd69-py/hex8) |
+| **Warden** | Zero-dependency Python secret scanner for Git repositories and CI | [Source](https://github.com/0xpwnd69-py/warden) |
+| **Nightwire** | Local web workstation for Android over wireless ADB | [Source](https://github.com/0xpwnd69-py/Nightwire) |
 
 ## Design notes
 

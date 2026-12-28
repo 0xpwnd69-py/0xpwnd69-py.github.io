@@ -360,6 +360,26 @@ code {
   width: 100%;
   border: 1px solid var(--line);
 }
+.logwake-plate { padding: clamp(14px, 3vw, 27px); }
+.logwake-plate table { width: 100%; border-collapse: collapse; }
+.logwake-plate caption {
+  text-align: left;
+  color: var(--ink);
+  font: 700 18px/1.25 var(--serif);
+  margin-bottom: 12px;
+}
+.logwake-plate th, .logwake-plate td {
+  padding: 8px 5px;
+  border-top: 1px solid var(--line-2);
+}
+.logwake-plate thead th {
+  font: 600 10px/1.4 var(--mono);
+  color: var(--muted);
+}
+.logwake-plate th:first-child { text-align: left; }
+.logwake-plate tbody th { font-size: 13px; font-weight: 500; }
+.logwake-plate td { text-align: center; font: 600 13px/1.4 var(--mono); }
+.logwake-plate td:last-child { color: var(--accent); }
 .plate figcaption {
   display: flex;
   align-items: baseline;
