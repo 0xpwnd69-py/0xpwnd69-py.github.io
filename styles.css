@@ -142,7 +142,7 @@ a:hover { color: var(--accent); }
 .contact .reading-list { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 920px; }
 .contact .text-link { display: inline-block; margin-right: .6rem; }
 .footer { border-top: 1px solid var(--line); padding-block: 1.2rem 1.5rem; }
-@view-transition { navigation: auto; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .001ms !important; }

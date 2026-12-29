@@ -6,7 +6,7 @@ import test from 'node:test';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const origin = 'https://0xpwnd69-py.github.io';
-const pages = ['/', '/studies/basinroom/', '/studies/android/', '/practice/', '/contact/'];
+const pages = ['/', '/studies/basinroom/', '/studies/android/', '/practice/', '/play/', '/contact/'];
 const actualFile = pathname => join(root, pathname, ...(pathname.endsWith('/') ? ['index.html'] : []));
 const readPage = pathname => readFile(actualFile(pathname), 'utf8');
 
@@ -47,4 +47,20 @@ test('the courtyard replay has two runs with finite water-balance values and mat
     assert.ok(run.series.every(row => Object.values(row).every(value => Number.isFinite(value) && value >= 0)));
   }
   assert.deepEqual(data.map(run => run.series[60].discharge.toFixed(1)), ['176.3', '149.4']);
+});
+
+test('the keypad addresses every project and all contact routes are public links', async () => {
+  const {projects, channels} = await import('./directory-data.mjs');
+  const home = await readPage('/');
+  const contact = await readPage('/contact/');
+  assert.equal(projects.length, 7);
+  assert.equal(channels.length, 8);
+  for (const project of projects) {
+    assert.ok(home.includes('href="#' + project.id + '"'));
+    assert.ok(home.includes('id="' + project.id + '"'));
+  }
+  for (const [,value,href] of channels) {
+    assert.ok(contact.includes('href="' + href + '"'));
+    assert.ok(contact.includes(value));
+  }
 });

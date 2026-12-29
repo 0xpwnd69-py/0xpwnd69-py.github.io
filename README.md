@@ -1,8 +1,6 @@
-# Switchyard by 0xPwnd
+# Govinda Parajuli / 0xPwnd
 
-[Open the studio](https://0xpwnd69-py.github.io/). The play desk includes a rotatable trefoil, a four-frame pixel editor, and a threshold experiment with a fixed signal. Save the current artwork as an SVG or share a link that reopens its settings and edited frames. All three run in the browser.
-
-The work index covers Basinroom, hex8, Logwake, Nightwire, Warden, and 0xKit. The [landscape study](https://0xpwnd69-py.github.io/studies/basinroom/) replays a courtyard experiment. The [Android study](https://0xpwnd69-py.github.io/studies/android/) follows a capture from Nightwire into Logwake.
+[Personal portfolio](https://0xpwnd69-py.github.io/) with a nine-key navigator, seven searchable projects, an about page, and public contact links. The [Switchyard play desk](https://0xpwnd69-py.github.io/play/) supports export and shareable prints. Previously shared print URLs on the homepage open the same exhibit.
 
 ## Run and verify
 
