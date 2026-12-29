@@ -2,7 +2,8 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { home } from './yard-home.mjs';
+import { play } from './yard-home.mjs';
+import { home, about, contact, vcard } from './personal.mjs';
 import { knot, newFrames, pixels, signal, printSvg } from './instruments.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -11,30 +12,31 @@ const github = 'https://github.com/0xpwnd69-py';
 const arrow = '<span aria-hidden="true">↗</span>';
 const pages = {
   '/': {
-    title: 'Switchyard — 0xPwnd',
-    description: 'A playable software studio by 0xPwnd. Turn a knot, redraw a sprite, filter a signal, and explore six independent projects.',
+    title: 'Govinda Parajuli — Software &amp; Websites',
+    description: 'Govinda Parajuli, also known as 0xPwnd. Explore Python tools, web projects, browser experiments, and Android software.',
   },
   '/studies/basinroom/': {
-    title: 'Basinroom | Switchyard',
+    title: 'Basinroom | Govinda Parajuli',
     description: 'How Basinroom makes surface runoff visible, repeatable, and open to inspection.',
   },
   '/studies/android/': {
-    title: 'From device to diagnosis | Switchyard',
+    title: 'From device to diagnosis | Govinda Parajuli',
     description: 'How Nightwire and Logwake turn two Android captures into inspectable regression evidence.',
   },
   '/practice/': {
-    title: 'Practice | Switchyard',
-    description: 'How 0xPwnd builds local-first tools and makes the workings visible.',
+    title: 'About | Govinda Parajuli',
+    description: 'Meet Govinda Parajuli, a software and website maker interested in Python, devices, and how things work.',
   },
+  '/play/': { title: 'Switchyard | Govinda Parajuli', description: 'Govinda’s interactive print desk for knots, pixels, and signals.' },
   '/contact/': {
-    title: 'Contact | Switchyard',
+    title: 'Contact | Govinda Parajuli',
     description: 'Start a conversation about experiments, tools, and independent software.',
   },
 };
 
 function layout(path, body, options = {}) {
-  const meta = pages[path] || { title: 'Page not found | Switchyard', description: 'Return to the Switchyard index.' };
-  const image = options.image || '/assets/switchyard-social.jpg';
+  const meta = pages[path] || { title: 'Page not found | Govinda Parajuli', description: 'Return to Govinda’s project directory.' };
+  const image = options.image || '/assets/govinda-social.jpg';
   const active = section => path.startsWith(section) ? ' aria-current="page"' : '';
   return `<!doctype html>
 <html lang="en">
@@ -49,26 +51,27 @@ function layout(path, body, options = {}) {
   <meta property="og:description" content="${meta.description}">
   <meta property="og:url" content="${domain}${path}">
   <meta property="og:image" content="${domain}${image}">
-  <meta property="og:image:alt" content="${options.imageAlt || 'Switchyard, a playable software studio with a vermilion knot press'}">
+  <meta property="og:image:alt" content="${options.imageAlt || 'Govinda Parajuli and the nine-key project directory'}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <title>${meta.title}</title>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/site/yard.css">
-${path === '/' ? '  <script type="module" src="/site/switchyard.mjs"></script>' : ''}
-  ${options.interactive ? '<script type="module" src="/site/ledger.mjs"></script>\n  ' : ''}<link rel="icon" href="/assets/yard-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site/personal.css">
+${path === '/play/' ? '  <script type="module" src="/site/switchyard.mjs"></script>' : path === '/' ? '  <script type="module" src="/site/directory.mjs"></script>' : ''}
+  ${options.interactive ? '<script type="module" src="/site/ledger.mjs"></script>\n  ' : ''}<link rel="icon" href="/assets/gp-mark.svg" type="image/svg+xml">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast shell">
-    <a class="brand" href="/"><img src="/assets/yard-mark.svg" width="28" height="28" alt=""><strong>0xPwnd</strong><span>Switchyard</span></a>
-    <nav aria-label="Primary"><a href="/#work">Work</a><a href="/practice/"${active('/practice/')}>Practice</a><a href="/contact/"${active('/contact/')}>Contact</a></nav>
+    <a class="brand" href="/"><img src="/assets/gp-mark.svg" width="28" height="28" alt=""><strong>Govinda P.</strong><span>0xPwnd</span></a>
+    <nav aria-label="Primary"><a href="/#work">Work</a><a href="/practice/"${active('/practice/')}>About</a><a href="/play/"${active('/play/')}>Play</a><a href="/contact/"${active('/contact/')}>Contact</a></nav>
     <a class="mast-source" href="${github}">GitHub ${arrow}</a>
   </header>
   <main id="main">${body}</main>
   <footer class="footer shell">
-    <a class="brand" href="/"><img src="/assets/yard-mark.svg" width="25" height="25" alt=""><strong>0xPwnd</strong><span>Switchyard</span></a>
+    <a class="brand" href="/"><img src="/assets/gp-mark.svg" width="25" height="25" alt=""><strong>Govinda P.</strong><span>0xPwnd</span></a>
     <div><a href="/#work">Work index</a><a href="/contact/">Contact</a><a href="${github}">GitHub ${arrow}</a></div>
   </footer>
 </body>
@@ -152,30 +155,6 @@ const android = study({
   next: { title: 'Basinroom', link: '/studies/basinroom/' },
 });
 
-const practice = `
-  <article class="reading shell">
-    <p class="eyebrow">Practice</p>
-    <h1>Software you<br>can inspect.</h1>
-    <p class="standfirst">I’m 0xPwnd. I work in JavaScript and Python, usually where a small model, a careful interface, or a good file format can make a system easier to understand.</p>
-    <div class="reading-list">
-      <section><h2>Start with a real question.</h2><p>In Basinroom, that question is where rain ends up after you change the ground. In Logwake, it’s what became worse between two device runs. I try to give each project a question that can survive outside a demo.</p></section>
-      <section><h2>Make the result reproducible.</h2><p>Share the experiment as a file, surface the inputs, and put the critical behavior in tests. A picture is useful when somebody can explain how it was made.</p></section>
-      <section><h2>Keep the parts usable on their own.</h2><p>A browser and a CLI can share an engine. A device workstation can save a capture that a different tool opens. Projects should connect where the data format earns the connection.</p></section>
-    </div>
-    <div class="actions"><a class="button primary" href="/#work">View the work ${arrow}</a><a class="text-link" href="/contact/">Get in touch ${arrow}</a></div>
-  </article>`;
-
-const contact = `
-  <article class="reading contact shell">
-    <p class="eyebrow">Contact</p>
-    <h1>Compare notes.</h1>
-    <p class="standfirst">I’m interested in thoughtful experiments, concrete bug reports, and tools that make a complicated process easier to see.</p>
-    <div class="reading-list">
-      <section><h2>Ideas and collaboration</h2><p>Start a discussion with the context, a link or example, and what you’d like to explore together.</p><a class="text-link" href="${github}/0xpwnd69-py.github.io/discussions">Open GitHub Discussions ${arrow}</a></section>
-      <section><h2>Report an issue</h2><p>Use the project’s issue tracker. Include the version, steps to reproduce, and a small example with personal information removed.</p><a class="text-link" href="${github}/basinroom/issues">Basinroom issues ${arrow}</a> <a class="text-link" href="${github}/logwake/issues">Logwake issues ${arrow}</a></section>
-    </div>
-  </article>`;
-
 const notFound = `<section class="reading shell"><p class="eyebrow">404</p><h1>Page not found.</h1><p class="standfirst">Continue from the work index.</p><a class="button primary" href="/#work">Open the index ${arrow}</a></section>`;
 
 const output = {
@@ -185,7 +164,9 @@ const output = {
   'index.html': layout('/', home),
   'studies/basinroom/index.html': layout('/studies/basinroom/', basin, { image: '/assets/basinroom-social.jpg', imageAlt: 'Basinroom’s paired rainfall simulation maps', interactive: true }),
   'studies/android/index.html': layout('/studies/android/', android, { image: '/assets/android-social.jpg', imageAlt: 'Logwake showing changes between Android captures' }),
-  'practice/index.html': layout('/practice/', practice),
+  'practice/index.html': layout('/practice/', about),
+  'play/index.html': layout('/play/', play),
+  'assets/govinda-parajuli.vcf': vcard,
   'contact/index.html': layout('/contact/', contact),
   '404.html': layout('/404.html', notFound, { notFound: true }),
   'robots.txt': `User-agent: *\nAllow: /\nSitemap: ${domain}/sitemap.xml\n`,

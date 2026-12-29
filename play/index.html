@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ec">
+  <meta name="description" content="Govinda’s interactive print desk for knots, pixels, and signals.">
+  <link rel="canonical" href="https://0xpwnd69-py.github.io/play/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Switchyard | Govinda Parajuli">
+  <meta property="og:description" content="Govinda’s interactive print desk for knots, pixels, and signals.">
+  <meta property="og:url" content="https://0xpwnd69-py.github.io/play/">
+  <meta property="og:image" content="https://0xpwnd69-py.github.io/assets/govinda-social.jpg">
+  <meta property="og:image:alt" content="Govinda Parajuli and the nine-key project directory">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Switchyard | Govinda Parajuli</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/site/yard.css">
+  <link rel="stylesheet" href="/site/personal.css">
+  <script type="module" src="/site/switchyard.mjs"></script>
+  <link rel="icon" href="/assets/gp-mark.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast shell">
+    <a class="brand" href="/"><img src="/assets/gp-mark.svg" width="28" height="28" alt=""><strong>Govinda P.</strong><span>0xPwnd</span></a>
+    <nav aria-label="Primary"><a href="/#work">Work</a><a href="/practice/">About</a><a href="/play/" aria-current="page">Play</a><a href="/contact/">Contact</a></nav>
+    <a class="mast-source" href="https://github.com/0xpwnd69-py">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main"><article class="play-intro shell"><p class="folio-label"><b aria-hidden="true"></b> Govinda’s experiments</p><h1>Switchyard.</h1><p>Three things to play with, edit, and share.</p>
+  <section class="desk" data-desk data-active="knot" aria-labelledby="exhibit-title">
+    <div class="desk-head"><span class="panel-name"><i aria-hidden="true"></i> Play desk</span>
+      <div class="mode-row" role="group" aria-label="Choose an exhibit" data-enhance hidden>
+        <button type="button" data-mode="knot" aria-pressed="true">Knot</button>
+        <button type="button" data-mode="pixels" aria-pressed="false">Pixels</button>
+        <button type="button" data-mode="signal" aria-pressed="false">Signal</button>
+      </div>
+    </div>
+    <div class="print-area">
+      <img data-still src="/assets/knot-print.svg" width="640" height="400" alt="A ribbed vermilion trefoil, printed on lavender.">
+      <canvas data-enhance hidden width="640" height="400" aria-describedby="desk-help"></canvas>
+      <div class="plate-top"><h2 id="exhibit-title" data-title>Knot press</h2><span aria-hidden="true" class="registration">⌖</span></div>
+      <div class="plate-foot"><span data-readout>2 turns / 3 lobes</span><span>0xP / Switchyard</span></div>
+    </div>
+    <div class="console" data-enhance hidden>
+      <label class="dial"><span data-dial-name>Rotation</span><input type="range" min="0" max="359" value="22"><output>22°</output></label>
+      <button type="button" data-play aria-pressed="false">Play</button><button type="button" data-copy>Share</button><button type="button" data-save>Save print <span aria-hidden="true">↓</span></button>
+    </div>
+    <p class="share-status" data-share-status role="status"></p><input type="text" readonly aria-label="Shareable print URL" class="share-field" data-share-field hidden>
+    <p data-help id="desk-help" class="desk-help">A study in three-dimensional curves.</p>
+  </section>
+</article></main>
+  <footer class="footer shell">
+    <a class="brand" href="/"><img src="/assets/gp-mark.svg" width="25" height="25" alt=""><strong>Govinda P.</strong><span>0xPwnd</span></a>
+    <div><a href="/#work">Work index</a><a href="/contact/">Contact</a><a href="https://github.com/0xpwnd69-py">GitHub <span aria-hidden="true">↗</span></a></div>
+  </footer>
+</body>
+</html>
